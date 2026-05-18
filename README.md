@@ -236,7 +236,7 @@ Named after "The Haystack Principle" by The Megas.
 8.0 The SQR-QQ-QRI Formula
 The complete pipeline is expressed in one line:
 
-S⁰ = SQ₂R − √(Q₁ × Q₂) − Q₁RI
+S⁰ = SQ₂R − (√(Q₁ × Q₂))/Q₂ − Q₁RI
 
 Symbol	Meaning	Implementation
 S	Superblock comparison matrix — the G operator	G_{i,j} = (1/4) Σ (Śhat_i · T̂_{4(j-1)+l}), batched cosine similarity across groups of 4
