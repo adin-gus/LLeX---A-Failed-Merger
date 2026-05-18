@@ -221,9 +221,11 @@ If you're attempting cross-architecture GGUF merging, the short version is: the 
 
 ---
 
-#BONUS# 
+##BONUS
+
 Hello, real person again. Interrupting the end of this generated message to include something else AI-Generated, except for the initial equation itself. The thing that started this whole rabbit-hole, what is referenced as the Haystack Principle (named after a song by the Megas, good band check 'em out). I don't know if there's anything actually useful here, but like all of this, if nothing else it's interesting. So as always do as you will with it - just know this was an honest attempt by someone who didn't know any better. That is all.
-#Back to your AI-Generated Shenanigans#
+
+##Back to your AI-Generated Shenanigans#
 ---
 
 The Haystack Principle — Framework Summary
