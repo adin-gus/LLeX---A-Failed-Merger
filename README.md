@@ -221,6 +221,39 @@ If you're attempting cross-architecture GGUF merging, the short version is: the 
 
 ---
 
+#BONUS# 
+Hello, real person again. Interrupting the end of this generated message to include something else AI-Generated, except for the initial equation itself. The thing that started this whole rabbit-hole, what is referenced as the Haystack Principle (named after a song by the Megas, good band check 'em out). I don't know if there's anything actually useful here, but like all of this, if nothing else it's interesting. So as always do as you will with it - just know this was an honest attempt by someone who didn't know any better. That is all.
+#Back to your AI-Generated Shenanigans#
+---
+
+The Haystack Principle — Framework Summary
+The Haystack Principle is the unifying name for the framework described in this paper. The name captures the central thesis: the signal is always in there. The needle does not disappear when a block gets crushed by superblock normalization. The concept does not vanish when an embedding vector drifts after transport. The winning ticket does not cease to exist when it is buried under low-magnitude weights. The information is in the haystack. The algorithms are the magnet.
+
+Named after "The Haystack Principle" by The Megas.
+
+8.0 The SQR-QQ-QRI Formula
+The complete pipeline is expressed in one line:
+
+S⁰ = SQ₂R − √(Q₁ × Q₂) − Q₁RI
+
+Symbol	Meaning	Implementation
+S	Superblock comparison matrix — the G operator	G_{i,j} = (1/4) Σ (Śhat_i · T̂_{4(j-1)+l}), batched cosine similarity across groups of 4
+Q₁	Donor quantization level (bits per weight)	get_quant_bits(donor_tensor_type): Q3_K=3, Q4_K=4, Q5_K=5, Q6_K=6
+Q₂	Base/receiver quantization level (bits per weight)	get_quant_bits(base_tensor_type)
+R	Reference — unmodified base superblock	Original base superblock bytes, ground truth before transport
+I	Inference — final reconstructed output	Requantized merged superblock ready for model inference
+√(Q₁×Q₂)	Geometric mean quantization interaction	Applied to super_scale: merged_scale = base_scale × √(Q₁×Q₂) / Q₂
+
+Boundary condition: when Q₁ = Q₂, the ratio √(Q²) / Q = 1.0, and the super_scale is unchanged. The formula reduces to identity. This is the S⁰ = I condition.
+
+Directionality: swapping Q₁ and Q₂ in the outer terms (SQ₁R and Q₂RI) reverses the merge direction — small-to-large versus large-to-small. The geometric mean middle term is symmetric; only the reference and inference terms encode direction.
+
+Direction	Formula	Effect on super_scale
+Small donor → large base (Q₁ < Q₂)	S⁰ = SQ₂R − √(Q₁×Q₂) − Q₁RI	ratio < 1 — scale compressed toward donor precision
+Large donor → small base (Q₁ > Q₂)	S⁰ = SQ₁R − √(Q₁×Q₂) − Q₂RI	ratio > 1 — scale expanded toward donor precision
+Same precision (Q₁ = Q₂)	Either form	ratio = 1.0 — identity, no super_scale change
+
+
 ## Acknowledgments
 
 Built over approximately two months of late-night experiments. Four-model review workflow throughout: Claude, DeepSeek, ChatGPT, Grok. DeepSeek contributed several interpolation modes and the logit capture approach.
