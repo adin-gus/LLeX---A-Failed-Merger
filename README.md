@@ -223,7 +223,7 @@ If you're attempting cross-architecture GGUF merging, the short version is: the 
 
 ## Acknowledgments
 
-Built over approximately two months of late-night experiments. Three-model review workflow throughout: Claude, DeepSeek, ChatGPT. DeepSeek contributed several interpolation modes and the logit capture approach.
+Built over approximately two months of late-night experiments. Four-model review workflow throughout: Claude, DeepSeek, ChatGPT, Grok. DeepSeek contributed several interpolation modes and the logit capture approach.
 
 ---
 
